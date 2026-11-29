@@ -23,8 +23,18 @@ export interface DateFormValues {
   charaFull: string
 }
 
+/** Why a date was refused; the page shows the text for it in the current language. */
+export type ErrorCode =
+  | 'birthdayRequired'
+  | 'birthdayFuture'
+  | 'startRequired'
+  | 'dateFuture'
+  | 'startBeforeBirthday'
+  | 'fullInvalid'
+  | 'fullBeforeStart'
+
 export interface ValidationErrors {
-  birthday?: string
-  charaStart?: string
-  charaFull?: string
+  birthday?: ErrorCode
+  charaStart?: ErrorCode
+  charaFull?: ErrorCode
 }

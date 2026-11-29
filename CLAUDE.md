@@ -18,7 +18,7 @@ Arcturus is a "Your Life in Weeks" style visualization (inspired by bryanbraun.c
 - Preview production build: `npm run preview`
 - Lint: `npm run lint` (oxlint)
 
-There is no test script/framework configured in this repo.
+Tests: `npm test` (Vitest + Testing Library, jsdom; files in `test/`). Lint: `npm run lint` (oxlint).
 
 ## Structure
 
@@ -36,3 +36,11 @@ There is no test script/framework configured in this repo.
 - The grid horizon is a fixed 90-year lifespan (`TOTAL_WEEKS = 4680`), not user-configurable by design.
 - `@media print` in `src/App.css` hides everything with the `.no-print` class and forces `print-color-adjust: exact` so the week-state background colors actually survive printing (browsers drop background colors by default).
 - This project is not yet wired into the `andy23512.github.io` portfolio site (`index.astro` card / `stars.ts` `key` for the Arcturus star) — that integration was intentionally deferred.
+
+## i18n
+
+- UI languages: English, Traditional Chinese (`zh-TW`) and Japanese (`ja`). Self-made, no library: `src/i18n/` holds `languages.ts` (codes, detection, `STORAGE_KEY`), `messages.ts` + `messages/{en,zh-TW,ja}.ts` (all texts, typed by `Messages`), `LanguageContext.ts` and `LanguageProvider.tsx`. Components read texts with `useLanguage()`; without a provider they render in English.
+- The language is saved in localStorage under `arcturus-language` (the key is prefixed because localStorage is shared by every project on `andy23512.github.io`). With nothing saved, it follows `navigator.languages`; Simplified Chinese falls back to English.
+- `validateInput` returns error codes (`ErrorCode` in `src/types.ts`), not sentences; `DateForm` shows `messages.errors[code]`.
+- The provider updates `<html lang>`, the title and the description/og tags at runtime. The static tags in `index.html` stay English on purpose (crawlers don't run JS).
+- Adding a text: add the key to `Messages` and to all three message files; `test/i18n.test.tsx` checks that the files have the same keys.

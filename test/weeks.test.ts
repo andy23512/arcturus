@@ -278,53 +278,53 @@ describe('validateInput', () => {
 
   it('asks for the two required dates', () => {
     expect(check('', '').errors).toEqual({
-      birthday: 'Enter your birthday.',
-      charaStart: 'Enter the date you started using CharaChorder.',
+      birthday: 'birthdayRequired',
+      charaStart: 'startRequired',
     })
     expect(check('', '').input).toBeNull()
   })
 
   it('treats a date it cannot read as missing', () => {
-    expect(check('nope', '2020-01-01').errors.birthday).toBe('Enter your birthday.')
+    expect(check('nope', '2020-01-01').errors.birthday).toBe('birthdayRequired')
     expect(check('1990-05-01', '2020/01/01').errors.charaStart).toBe(
-      'Enter the date you started using CharaChorder.',
+      'startRequired',
     )
   })
 
   it('refuses a birthday in the future, but allows today', () => {
-    expect(check('2024-06-16', '2024-06-16').errors.birthday).toBe('Birthday cannot be in the future.')
+    expect(check('2024-06-16', '2024-06-16').errors.birthday).toBe('birthdayFuture')
     expect(check('2024-06-15', '2024-06-15').errors).toEqual({})
   })
 
   it('refuses a start in the future, but allows today', () => {
-    expect(check('1990-05-01', '2024-06-16').errors.charaStart).toBe('This date cannot be in the future.')
+    expect(check('1990-05-01', '2024-06-16').errors.charaStart).toBe('dateFuture')
     expect(check('1990-05-01', '2024-06-15').errors).toEqual({})
   })
 
   it('refuses a start before the birthday, but allows the birthday itself', () => {
-    expect(check('1990-05-01', '1990-04-30').errors.charaStart).toBe('Cannot be before your birthday.')
+    expect(check('1990-05-01', '1990-04-30').errors.charaStart).toBe('startBeforeBirthday')
     expect(check('1990-05-01', '1990-05-01').errors).toEqual({})
   })
 
   it('does not also complain about the start being before a birthday that is itself wrong', () => {
     const { errors } = check('', '1990-04-30')
-    expect(errors).toEqual({ birthday: 'Enter your birthday.' })
+    expect(errors).toEqual({ birthday: 'birthdayRequired' })
   })
 
   it('refuses an unreadable full-switch date, but a missing one is fine', () => {
-    expect(check('1990-05-01', '2020-01-01', 'junk').errors).toEqual({ charaFull: 'Invalid date.' })
-    expect(check('1990-05-01', '2020-01-01', '2023-02-30').errors).toEqual({ charaFull: 'Invalid date.' })
+    expect(check('1990-05-01', '2020-01-01', 'junk').errors).toEqual({ charaFull: 'fullInvalid' })
+    expect(check('1990-05-01', '2020-01-01', '2023-02-30').errors).toEqual({ charaFull: 'fullInvalid' })
     expect(check('1990-05-01', '2020-01-01', '').errors).toEqual({})
   })
 
   it('refuses a full-switch in the future, but allows today', () => {
-    expect(check('1990-05-01', '2020-01-01', '2024-06-16').errors.charaFull).toBe('This date cannot be in the future.')
+    expect(check('1990-05-01', '2020-01-01', '2024-06-16').errors.charaFull).toBe('dateFuture')
     expect(check('1990-05-01', '2020-01-01', '2024-06-15').errors).toEqual({})
   })
 
   it('refuses a full-switch before the start, but allows the same day', () => {
     expect(check('1990-05-01', '2020-01-01', '2019-12-31').errors.charaFull).toBe(
-      'Cannot be before the CharaChorder start date.',
+      'fullBeforeStart',
     )
     expect(check('1990-05-01', '2020-01-01', '2020-01-01').errors).toEqual({})
   })

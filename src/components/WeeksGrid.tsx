@@ -1,4 +1,5 @@
 import { Fragment } from 'react'
+import { useLanguage } from '../i18n/LanguageContext'
 import { LIFESPAN_YEARS, WEEKS_PER_ROW } from '../lib/weeks'
 import type { WeekState } from '../types'
 import './WeeksGrid.css'
@@ -11,6 +12,7 @@ const ROWS = Array.from({ length: LIFESPAN_YEARS }, (_, rowIndex) => rowIndex)
 const COLUMNS = Array.from({ length: WEEKS_PER_ROW }, (_, colIndex) => colIndex)
 
 export function WeeksGrid({ weekStates }: WeeksGridProps) {
+  const { messages } = useLanguage()
   return (
     <div className="weeks-grid-wrap">
       <div
@@ -31,16 +33,16 @@ export function WeeksGrid({ weekStates }: WeeksGridProps) {
 
       <ul className="weeks-grid-legend">
         <li>
-          <span className="legend-swatch legend-swatch--pre-chara" /> Before CharaChorder
+          <span className="legend-swatch legend-swatch--pre-chara" /> {messages.legend.preChara}
         </li>
         <li>
-          <span className="legend-swatch legend-swatch--chara-partial" /> Using CharaChorder
+          <span className="legend-swatch legend-swatch--chara-partial" /> {messages.legend.charaPartial}
         </li>
         <li>
-          <span className="legend-swatch legend-swatch--chara-full" /> Fully switched to CharaChorder
+          <span className="legend-swatch legend-swatch--chara-full" /> {messages.legend.charaFull}
         </li>
         <li>
-          <span className="legend-swatch legend-swatch--future" /> Future
+          <span className="legend-swatch legend-swatch--future" /> {messages.legend.future}
         </li>
       </ul>
     </div>

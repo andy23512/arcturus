@@ -103,26 +103,26 @@ export function validateInput(
   const charaFull = raw.charaFull ? parseDateInput(raw.charaFull) : null
 
   if (!birthday) {
-    errors.birthday = 'Enter your birthday.'
+    errors.birthday = 'birthdayRequired'
   } else if (birthday.getTime() > today.getTime()) {
-    errors.birthday = 'Birthday cannot be in the future.'
+    errors.birthday = 'birthdayFuture'
   }
 
   if (!charaStart) {
-    errors.charaStart = 'Enter the date you started using CharaChorder.'
+    errors.charaStart = 'startRequired'
   } else if (charaStart.getTime() > today.getTime()) {
-    errors.charaStart = 'This date cannot be in the future.'
+    errors.charaStart = 'dateFuture'
   } else if (birthday && charaStart.getTime() < birthday.getTime()) {
-    errors.charaStart = 'Cannot be before your birthday.'
+    errors.charaStart = 'startBeforeBirthday'
   }
 
   if (raw.charaFull) {
     if (!charaFull) {
-      errors.charaFull = 'Invalid date.'
+      errors.charaFull = 'fullInvalid'
     } else if (charaFull.getTime() > today.getTime()) {
-      errors.charaFull = 'This date cannot be in the future.'
+      errors.charaFull = 'dateFuture'
     } else if (charaStart && charaFull.getTime() < charaStart.getTime()) {
-      errors.charaFull = 'Cannot be before the CharaChorder start date.'
+      errors.charaFull = 'fullBeforeStart'
     }
   }
 
